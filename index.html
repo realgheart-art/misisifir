@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Misi Sifir — Jelajah Galaksi</title>
+<meta name="theme-color" content="#160f3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Misi Sifir">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#160f3d; --bg2:#1d1450; --surf:#251a63; --surf2:#2f2378;
+  --line:#3b2f8f; --mint:#34d399; --mint-d:#10b981;
+  --gold:#fbbf24; --coral:#fb7185; --sky:#38bdf8; --violet:#a78bfa;
+  --txt:#f5f3ff; --mut:#b6abe6; --dim:#8478c4;
+  --ok:#34d399; --no:#fb7185;
+  --r:22px; --rs:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--txt);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #3a2a8f44, transparent),
+    radial-gradient(900px 500px at -10% 110%, #6d28d944, transparent),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  background-attachment:fixed;overflow-x:hidden;
+  -webkit-user-select:none;user-select:none;
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.5;animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.7}}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100%;
+  display:flex;flex-direction:column;padding:14px 14px 26px}
+h1,h2,h3,.disp{font-family:'Fredoka',sans-serif;font-weight:600;margin:0}
+
+/* ---------- Top bar ---------- */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.topbar .who{display:flex;align-items:center;gap:9px;background:var(--surf);
+  border:1px solid var(--line);padding:6px 12px 6px 7px;border-radius:999px;flex:1;cursor:pointer}
+.topbar .ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  font-size:20px;background:linear-gradient(140deg,var(--violet),var(--sky))}
+.topbar .nm{font-weight:800;font-size:15px;line-height:1}
+.topbar .sub{font-size:11px;color:var(--mut)}
+.coin{display:flex;align-items:center;gap:5px;background:var(--surf);border:1px solid var(--line);
+  padding:7px 13px;border-radius:999px;font-weight:900;font-family:'Fredoka'}
+.coin b{color:var(--gold)}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--surf);border:1px solid var(--line);
+  color:var(--txt);font-size:19px;display:grid;place-items:center;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(150deg,#2b2080,#3a2a9e);border:1px solid var(--line);
+  border-radius:var(--r);padding:18px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero h1{font-size:26px;letter-spacing:.3px}
+.hero p{margin:4px 0 0;color:#d9d2ff;font-size:13.5px}
+.hero .rocket{position:absolute;right:-6px;top:-8px;font-size:74px;opacity:.9;transform:rotate(18deg)}
+.hero .bar{height:9px;border-radius:9px;background:#ffffff22;margin-top:14px;overflow:hidden}
+.hero .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mint),var(--gold))}
+.hero .lvl{display:flex;justify-content:space-between;font-size:11.5px;color:#cfc7ff;margin-top:6px;font-weight:700}
+
+/* ---------- Section labels ---------- */
+.eyebrow{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-weight:800;
+  font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
+.eyebrow .ln{flex:1;height:1px;background:var(--line)}
+
+/* ---------- Game grid ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--rs);
+  padding:13px;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s,border-color .12s}
+.card:active{transform:scale(.96)}
+.card .gi{font-size:30px;line-height:1}
+.card .gn{font-family:'Fredoka';font-weight:600;font-size:15.5px;margin-top:8px}
+.card .gd{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.card .tag{position:absolute;top:9px;right:9px;font-size:9.5px;font-weight:800;letter-spacing:.5px;
+  padding:3px 7px;border-radius:8px}
+.tagA{background:#34d39922;color:var(--mint)} .tagB{background:#fbbf2422;color:var(--gold)}
+.tagC{background:#a78bfa22;color:var(--violet)} .tagD{background:#38bdf822;color:var(--sky)}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:'Fredoka';font-weight:600;border:none;border-radius:16px;padding:15px;
+  font-size:17px;cursor:pointer;color:#1a1147;background:var(--mint);width:100%}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--surf2);color:var(--txt);border:1px solid var(--line)}
+.btn.gold{background:var(--gold)} .btn.sky{background:var(--sky)}
+.btn.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
+
+/* ---------- Game screen ---------- */
+.screen{position:fixed;inset:0;z-index:30;background:
+  radial-gradient(900px 500px at 50% -10%, #3a2a8f55, transparent),
+  linear-gradient(160deg,var(--bg),var(--bg2));
+  display:none;flex-direction:column;max-width:560px;margin:0 auto;padding:14px;overflow:hidden}
+.screen.on{display:flex}
+.ghud{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ghud .x{width:40px;height:40px;border-radius:12px;background:var(--surf);border:1px solid var(--line);
+  color:var(--txt);font-size:18px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ghud .gt{font-family:'Fredoka';font-weight:600;font-size:16px;flex:1}
+.pill{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  font-weight:900;font-size:13px;font-family:'Fredoka';white-space:nowrap}
+.pill.heart{color:var(--coral)} .pill.score{color:var(--gold)}
+.timebar{height:7px;border-radius:7px;background:#ffffff18;overflow:hidden;margin-bottom:6px}
+.timebar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--gold));width:100%;transition:width .25s linear}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;border-radius:20px}
+.prompt{font-family:'Fredoka';font-weight:600;text-align:center;line-height:1}
+.prompt .q{font-size:54px;letter-spacing:1px}
+.prompt .sub{font-size:14px;color:var(--mut);margin-top:8px;font-family:'Nunito';font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:8px}
+.opt{font-family:'Fredoka';font-weight:600;font-size:26px;padding:22px;border-radius:18px;
+  background:var(--surf);border:2px solid var(--line);color:var(--txt);cursor:pointer;text-align:center}
+.opt:active{transform:scale(.96)}
+.opt.ok{background:var(--mint);color:#10331f;border-color:var(--mint)}
+.opt.no{background:var(--coral);color:#3a0d18;border-color:var(--coral)}
+.opt.dim{opacity:.4}
+.feed{position:absolute;top:10px;left:0;right:0;text-align:center;font-family:'Fredoka';
+  font-size:22px;font-weight:600;opacity:0;transition:opacity .15s;pointer-events:none}
+.feed.show{opacity:1}
+.feed.ok{color:var(--mint)} .feed.no{color:var(--coral)}
+
+/* numpad */
+.npad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:330px}
+.key{font-family:'Fredoka';font-weight:600;font-size:24px;padding:16px;border-radius:14px;
+  background:var(--surf);border:1px solid var(--line);color:var(--txt);cursor:pointer}
+.key:active{transform:scale(.95)}
+.key.act{background:var(--mint);color:#10331f} .key.del{background:var(--surf2)}
+.ans-disp{font-family:'Fredoka';font-weight:600;font-size:40px;min-height:50px;
+  border-bottom:3px solid var(--violet);min-width:120px;text-align:center;margin:6px auto 14px;letter-spacing:2px}
+
+/* bubbles / floaty */
+.float{position:absolute;display:grid;place-items:center;font-family:'Fredoka';font-weight:600;
+  border-radius:50%;cursor:pointer;color:#1a1147;font-size:22px;box-shadow:0 6px 16px #0004}
+
+/* cards match */
+.matchgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;width:100%}
+.mcard{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(140deg,var(--violet),var(--sky));
+  display:grid;place-items:center;font-family:'Fredoka';font-weight:600;font-size:17px;cursor:pointer;
+  color:#1a1147;position:relative}
+.mcard.back{background:var(--surf);border:1px solid var(--line)}
+.mcard.back::after{content:'★';color:var(--violet);font-size:22px}
+.mcard.done{opacity:.25;pointer-events:none}
+.mcard.sel{outline:3px solid var(--gold);outline-offset:-1px}
+
+/* baskets */
+.baskets{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap}
+.basket{flex:1;min-width:64px;background:var(--surf);border:2px dashed var(--line);border-radius:14px;
+  padding:12px 6px;text-align:center;font-family:'Fredoka';font-weight:600;cursor:pointer}
+.basket b{font-size:20px;display:block}.basket span{font-size:11px;color:var(--mut)}
+.tok{font-family:'Fredoka';font-weight:600;font-size:34px;background:var(--gold);color:#3a2900;
+  padding:14px 26px;border-radius:16px;display:inline-block}
+
+/* boss / progress */
+.bossbar{width:100%;height:16px;border-radius:10px;background:#ffffff18;overflow:hidden;margin:6px 0 14px}
+.bossbar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),#f43f5e);transition:width .3s}
+.bigemoji{font-size:74px;transition:transform .15s}
+.shake{animation:sh .4s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+
+/* number line */
+.numline{position:relative;width:100%;height:64px;margin:10px 0}
+.numline .track{position:absolute;top:30px;left:0;right:0;height:4px;background:var(--line);border-radius:4px}
+.nl-node{position:absolute;top:18px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;
+  background:var(--surf);border:2px solid var(--line);display:grid;place-items:center;font-size:12px;
+  font-family:'Fredoka';font-weight:600;cursor:pointer}
+.frog{position:absolute;top:-6px;transform:translateX(-50%);font-size:30px;transition:left .35s cubic-bezier(.5,-0.4,.5,1.4)}
+
+/* ladder */
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:100%;max-width:340px}
+.cell{aspect-ratio:1;border-radius:9px;background:var(--surf);border:1px solid var(--line);
+  display:grid;place-items:center;font-family:'Fredoka';font-weight:600;font-size:12px;color:var(--mut);position:relative}
+.cell.here{background:var(--gold);color:#3a2900}
+.cell.fin{background:var(--mint);color:#10331f}
+
+/* ---------- Mastery galaxy ---------- */
+.galaxy{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:4px}
+.planet{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;cursor:pointer;
+  border:2px solid var(--line);background:radial-gradient(circle at 35% 30%, #3a2f8f, #20184f)}
+.planet .pn{font-family:'Fredoka';font-weight:700;font-size:30px}
+.planet .ps{position:absolute;bottom:9px;font-size:10px;font-weight:800;color:var(--mut)}
+.planet.s0{box-shadow:none}
+.planet.s1{border-color:#fb718577}
+.planet.s2{border-color:#fbbf2477}
+.planet.s3{border-color:#38bdf877}
+.planet.s4{border-color:#34d39977;box-shadow:0 0 18px #34d39955}
+.planet.s5{border-color:var(--mint);box-shadow:0 0 26px #34d39988;background:radial-gradient(circle at 35% 30%,#1f6f52,#0c3b2c)}
+.planet .crown{position:absolute;top:-6px;right:-2px;font-size:20px}
+
+/* ---------- Modal / sheet ---------- */
+.ov{position:fixed;inset:0;z-index:60;background:#0a0726cc;display:none;align-items:flex-end;
+  justify-content:center;backdrop-filter:blur(3px)}
+.ov.on{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;
+  max-width:560px;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .25s;
+  max-height:90vh;overflow-y:auto}
+/* ---- Parent report ---- */
+.rep-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rep-stat{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.rep-stat b{font-family:'Fredoka';font-weight:600;font-size:25px;display:block;line-height:1.1}
+.rep-stat span{font-size:11px;color:var(--mut)}
+.repsec{margin-top:18px}
+.repsec h3{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:1.2px;margin:0 0 11px;font-weight:800}
+.barrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.barrow .lab{width:40px;font-family:'Fredoka';font-weight:600;font-size:14px}
+.bartrack{flex:1;height:18px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.barfill{height:100%;border-radius:9px;transition:width .5s}
+.barrow .val{width:62px;text-align:right;font-size:11.5px;font-weight:800;color:var(--mut)}
+.daybars{display:flex;align-items:flex-end;gap:6px;height:128px;padding-top:6px}
+.daycol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.daycol .dv{font-size:10px;font-weight:800;color:var(--gold)}
+.daycol .bar{width:100%;max-width:32px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,var(--mint),var(--sky));min-height:3px;transition:height .5s}
+.daycol .dl{font-size:10px;color:var(--mut)}
+.factlist{display:flex;flex-direction:column;gap:7px}
+.factrow{display:flex;align-items:center;gap:11px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.factrow .fq{font-family:'Fredoka';font-weight:600;font-size:18px;width:78px}
+.factrow .fb{flex:1;height:8px;border-radius:8px;background:#ffffff14;overflow:hidden}
+.factrow .fb i{display:block;height:100%;border-radius:8px}
+.factrow .fp{font-size:12px;font-weight:800;width:62px;text-align:right;color:var(--mut)}
+.repreco{background:linear-gradient(150deg,#2b2080,#3a2a9e);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:18px}
+.repreco b{font-family:'Fredoka'}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet h2{font-size:21px;margin-bottom:4px}
+.sheet .mut{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:10px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);
+  font-family:'Fredoka';font-weight:600;font-size:15px;cursor:pointer}
+.chip.on{background:var(--mint);color:#10331f;border-color:var(--mint)}
+.input{width:100%;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px;
+  color:var(--txt);font-size:16px;font-family:'Nunito';font-weight:700}
+.avarow{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 16px}
+.avp{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:26px;
+  background:var(--surf);border:2px solid var(--line);cursor:pointer}
+.avp.on{border-color:var(--gold);background:var(--surf2)}
+.plist{display:flex;flex-direction:column;gap:9px;margin-bottom:8px}
+.prow{display:flex;align-items:center;gap:11px;background:var(--surf);border:1px solid var(--line);
+  border-radius:14px;padding:10px 12px;cursor:pointer}
+.prow .ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(140deg,var(--violet),var(--sky))}
+.prow b{font-size:16px;font-family:'Fredoka'} .prow small{color:var(--mut);font-size:12px}
+
+/* end screen */
+.endwrap{text-align:center;padding:8px}
+.endwrap .big{font-size:64px}
+.endwrap h2{font-size:26px;margin:6px 0}
+.stars{font-size:34px;letter-spacing:6px;margin:8px 0}
+.statline{display:flex;justify-content:space-around;background:var(--surf);border:1px solid var(--line);
+  border-radius:16px;padding:14px;margin:14px 0}
+.statline div{font-family:'Fredoka'} .statline b{font-size:24px;display:block} .statline span{font-size:11px;color:var(--mut)}
+
+/* confetti */
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:80;border-radius:2px;pointer-events:none}
+.hide{display:none!important}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;text-align:center}
+.foot{text-align:center;color:var(--dim);font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="app"></div>
+
+<!-- Game screen host -->
+<div class="screen" id="screen">
+  <div class="ghud">
+    <div class="x" id="gexit">✕</div>
+    <div class="gt" id="gtitle">Game</div>
+    <div class="pill heart hide" id="ghearts"></div>
+    <div class="pill score" id="gscore">⭐ 0</div>
+  </div>
+  <div class="timebar hide" id="gtime"><i id="gtimei"></i></div>
+  <div class="stage" id="stage"></div>
+</div>
+
+<!-- Overlay sheet -->
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+
+<script>
+"use strict";
+/* =========================================================
+   MISI SIFIR — Jelajah Galaksi  •  by Cikgu Shahril
+   Enjin pintar (spaced repetition) + 15 game + peta galaksi
+========================================================= */
+
+/* ---------- Storage (selamat: fallback ke memori) ---------- */
+const Store=(()=>{ let ok=true; try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){ok=false}
+  const mem={};
+  return{
+    get(k){ try{return ok?localStorage.getItem(k):mem[k]}catch(e){return mem[k]} },
+    set(k,v){ try{ok?localStorage.setItem(k,v):mem[k]=v}catch(e){mem[k]=v} }
+  };
+})();
+const SAVE_OK = (()=>{try{localStorage.setItem('_t2','1');localStorage.removeItem('_t2');return true}catch(e){return false}})();
+
+/* ---------- Constants ---------- */
+const MINF=2, MAXF=13;                 // sifir 2 hingga 13
+const FAST_MS=3500;                    // jawapan laju = bawah 3.5s
+const AVATARS=['🚀','👧','🧑‍🚀','🦊','🐯','🐼','🐲','🦄','🐱','⭐'];
+const PRAISE=['Hebat!','Mantap!','Power!','Bijak!','Laju betul!','Padu!','Terbaik!','Gemilang!'];
+const WHOOPS=['Cuba lagi!','Hampir!','Tak apa!','Jom betulkan!'];
+
+/* ---------- State ---------- */
+let DB, P;        // DB = whole db, P = current player object
+let focusTable=0; // 0 = auto (enjin pilih), else fokus satu sifir
+
+function loadDB(){
+  try{ DB=JSON.parse(Store.get('misiSifir')||'null'); }catch(e){ DB=null; }
+  if(!DB||!DB.players){ DB={players:[],current:null}; }
+}
+function saveDB(){ Store.set('misiSifir', JSON.stringify(DB)); }
+function factKey(a,b){ return a+'x'+b; }
+function newPlayer(name,ava){
+  return {id:'p'+Date.now(),name,ava,facts:{},stars:0,
+    dailyDate:null,dailyDone:false,plays:0,history:[]};
+}
+function setCurrent(id){ DB.current=id; P=DB.players.find(p=>p.id===id); saveDB(); }
+
+/* ---------- Fact engine ---------- */
+function getFact(a,b){
+  const k=factKey(a,b);
+  if(!P.facts[k]) P.facts[k]={seen:0,correct:0,streak:0,strength:0,best:null};
+  return P.facts[k];
+}
+// strength 0..5 ; weak facts = low strength = appear more often
+function recordAnswer(a,b,correct,ms){
+  const f=getFact(a,b); f.seen++;
+  if(correct){
+    f.correct++; f.streak++;
+    if(f.best===null||ms<f.best) f.best=ms;
+    f.strength = Math.min(5, f.strength + (ms<=FAST_MS?1:0.5));
+    P.stars++; // 1 bintang per jawapan betul (mata permainan)
+  }else{
+    f.streak=0;
+    f.strength = Math.max(0, f.strength-2);
+  }
+  touchHistory(correct);
+  saveDB();
+}
+function touchHistory(correct){
+  P.history = P.history || [];
+  const d=today(); let e=P.history[P.history.length-1];
+  if(!e || e.d!==d){ e={d,ans:0,cor:0}; P.history.push(e); if(P.history.length>180) P.history.shift(); }
+  e.ans++; if(correct) e.cor++;
+}
+// pick a fact weighted toward weakness; honors focusTable
+function pickFact(){
+  let pool=[];
+  const aList = focusTable? [focusTable] : range(MINF,MAXF);
+  for(const a of aList){
+    for(let b=MINF;b<=MAXF;b++){
+      const f=getFact(a,b);
+      // weight: weaker + less-seen = heavier. min weight 1.
+      const w = Math.round((5 - f.strength)*3 + (f.seen<3?4:0) + 1);
+      for(let i=0;i<w;i++) pool.push([a,b]);
+    }
+  }
+  const [a,b]=pool[Math.floor(Math.random()*pool.length)];
+  return {a,b,ans:a*b};
+}
+function range(lo,hi){const r=[];for(let i=lo;i<=hi;i++)r.push(i);return r;}
+// plausible wrong options
+function distractors(a,b,n){
+  const ans=a*b, set=new Set([ans]), out=[];
+  const cand=[a*(b+1),a*(b-1),(a+1)*b,(a-1)*b,ans+a,ans-a,ans+b,ans-b,ans+1,ans-1,a*b+10,a+b];
+  const sh=cand.sort(()=>Math.random()-.5);
+  for(const c of sh){ if(c>0 && !set.has(c)){set.add(c);out.push(c); if(out.length>=n)break;} }
+  while(out.length<n){ const r=ans+ (Math.floor(Math.random()*9)-4); if(r>0&&!set.has(r)){set.add(r);out.push(r);} }
+  return out;
+}
+
+/* ---------- Mastery helpers ---------- */
+function tableMastery(a){ // avg strength across b -> 0..5
+  let s=0,c=0; for(let b=MINF;b<=MAXF;b++){ s+=getFact(a,b).strength; c++; } return s/c;
+}
+function overallLevel(){
+  let s=0,c=0; for(let a=MINF;a<=MAXF;a++){ s+=tableMastery(a); c++; }
+  return s/c; // 0..5
+}
+
+/* ---------- UI helpers ---------- */
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const APP=$('#app'), SCREEN=$('#screen'), STAGE=$('#stage'), OV=$('#ov'), SHEET=$('#sheet');
+function openSheet(html){ SHEET.innerHTML=html; OV.classList.add('on'); }
+function closeSheet(){ OV.classList.remove('on'); }
+OV.addEventListener('click',e=>{ if(e.target===OV) closeSheet(); });
+
+/* starfield */
+(function(){const sf=$('#stars');for(let i=0;i<46;i++){const s=el('div','star');const z=Math.random()*2+1;
+  s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*3)+'s';sf.appendChild(s);}})();
+
+/* confetti burst */
+function confetti(){
+  const cols=['#34d399','#fbbf24','#38bdf8','#a78bfa','#fb7185'];
+  for(let i=0;i<26;i++){const c=el('div','confetti');c.style.left=Math.random()*100+'%';
+    c.style.background=cols[i%cols.length];c.style.transform='rotate('+Math.random()*360+'deg)';
+    document.body.appendChild(c);
+    const dur=900+Math.random()*900;
+    c.animate([{transform:'translateY(0) rotate(0)',opacity:1},
+      {transform:'translateY('+(window.innerHeight+40)+'px) rotate('+(Math.random()*720)+'deg)',opacity:.9}],
+      {duration:dur,easing:'cubic-bezier(.3,.7,.5,1)'}).onfinish=()=>c.remove();
+  }
+}
+/* sound (tiny beeps via WebAudio) */
+let AC; function beep(freq,dur,type){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=freq;
+  o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.12,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+dur);o.start();o.stop(AC.currentTime+dur);}catch(e){} }
+const sOK=()=>{beep(660,.12);setTimeout(()=>beep(880,.14),70)};
+const sNO=()=>beep(170,.22,'sawtooth');
+const sWin=()=>{[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16),i*110))};
+
+/* =========================================================
+   HOME / MENU
+========================================================= */
+function renderHome(){
+  SCREEN.classList.remove('on');
+  const lvl=overallLevel(), pct=Math.round(lvl/5*100);
+  const lvlName=['Anak Bintang','Juruterbang','Peneroka','Kapten','Komander','Jaguh Galaksi'][Math.floor(lvl)]||'Anak Bintang';
+  APP.innerHTML='';
+
+  // top bar
+  const top=el('div','topbar');
+  top.innerHTML=`
+    <div class="who" id="whoBtn">
+      <div class="ava">${P.ava}</div>
+      <div><div class="nm">${P.name}</div><div class="sub">Tekan untuk tukar pemain</div></div>
+    </div>
+    <div class="coin">⭐ <b>${P.stars}</b></div>
+    <div class="iconbtn" id="setBtn">⚙️</div>`;
+  APP.appendChild(top);
+
+  // hero
+  const hero=el('div','hero');
+  hero.innerHTML=`<div class="rocket">🚀</div>
+    <h1>Misi Sifir</h1><p>Pangkat: <b>${lvlName}</b> — taklukkan semua planet sifir!</p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="lvl"><span>Penguasaan galaksi</span><span>${pct}%</span></div>`;
+  APP.appendChild(hero);
+
+  // install button (PWA) — muncul hanya bila boleh dipasang
+  maybeRenderInstall();
+
+  // daily challenge button
+  const dailyDone = P.dailyDate===today() && P.dailyDone;
+  const cab=el('button','btn gold');
+  cab.style.marginBottom='4px';
+  cab.innerHTML = dailyDone ? '✅ Cabaran Harian — Selesai!' : '🎯 Main Cabaran Harian Hari Ini';
+  cab.onclick=()=>startGame('daily');
+  APP.appendChild(cab);
+
+  // galaxy map button
+  const gx=el('button','btn alt');
+  gx.style.margin='10px 0 4px';
+  gx.innerHTML='🪐 Lihat Peta Galaksi Sifir';
+  gx.onclick=openGalaxy;
+  APP.appendChild(gx);
+
+  // parent report button
+  const rep=el('button','btn alt');
+  rep.style.margin='9px 0 4px';
+  rep.innerHTML='📊 Laporan Ibu Bapa';
+  rep.onclick=openReport;
+  APP.appendChild(rep);
+
+  // focus indicator
+  const fb=el('div'); fb.style.cssText='text-align:center;margin:10px 0 2px;font-size:12.5px;color:var(--mut)';
+  fb.innerHTML = focusTable ? `🎯 Mod fokus: <b style="color:var(--gold)">Sifir ${focusTable}</b> · <u id="clrFocus">auto semula</u>`
+                            : `🤖 Mod auto: enjin pilih sifir lemah secara automatik`;
+  APP.appendChild(fb);
+
+  // game sections
+  const groups=[['A','Pemanasan','Mula senang, bina keyakinan'],
+                ['B','Kelajuan','Lawan masa, jadikan automatik'],
+                ['C','Aplikasi','Seronok & kekal bermotivasi']];
+  for(const [g,gn,gd] of groups){
+    const eb=el('div','eyebrow',`<span>Kumpulan ${g} · ${gn}</span><span class="ln"></span><span style="text-transform:none;letter-spacing:0;font-weight:700">${gd}</span>`);
+    APP.appendChild(eb);
+    const grid=el('div','grid');
+    GAMES.filter(x=>x.group===g).forEach(x=>{
+      const c=el('div','card');
+      c.innerHTML=`<span class="tag tag${g}">${g}</span><div class="gi">${x.icon}</div>
+        <div class="gn">${x.name}</div><div class="gd">${x.desc}</div>`;
+      c.onclick=()=>startGame(x.id);
+      grid.appendChild(c);
+    });
+    APP.appendChild(grid);
+  }
+  APP.appendChild(el('div','foot','Misi Sifir · Jelajah Galaksi — by Cikgu Shahril'));
+
+  $('#whoBtn').onclick=openPlayerSheet;
+  $('#setBtn').onclick=openSettings;
+  const cf=$('#clrFocus'); if(cf) cf.onclick=()=>{focusTable=0;renderHome();};
+}
+function today(){ return new Date().toISOString().slice(0,10); }
+
+/* =========================================================
+   PLAYER SHEET
+========================================================= */
+function openPlayerSheet(){
+  let h=`<h2>Siapa main?</h2><div class="mut">Setiap pemain ada rekod & bintang sendiri.</div><div class="plist">`;
+  DB.players.forEach(p=>{
+    h+=`<div class="prow" data-id="${p.id}"><div class="ava">${p.ava}</div>
+      <div style="flex:1"><b>${p.name}</b><br><small>⭐ ${p.stars} bintang · ${Math.round(overallFor(p)/5*100)}% galaksi</small></div>
+      ${p.id===DB.current?'<span style="color:var(--mint);font-size:20px">●</span>':''}</div>`;
+  });
+  h+=`</div><button class="btn" id="addP">＋ Tambah pemain baharu</button>`;
+  if(DB.players.length>1) h+=`<button class="btn ghost" id="delP" style="margin-top:9px">🗑️ Padam pemain semasa</button>`;
+  openSheet(h);
+  SHEET.querySelectorAll('.prow').forEach(r=>r.onclick=()=>{setCurrent(r.dataset.id);closeSheet();renderHome();});
+  $('#addP').onclick=openAddPlayer;
+  const dp=$('#delP'); if(dp) dp.onclick=()=>{
+    if(confirm('Padam pemain '+P.name+'? Rekod akan hilang.')){
+      DB.players=DB.players.filter(x=>x.id!==P.id); setCurrent(DB.players[0].id); closeSheet(); renderHome();
+    }
+  };
+}
+function overallFor(p){ const old=P;P=p;const v=overallLevel();P=old;return v; }
+function openAddPlayer(){
+  let av=AVATARS[0];
+  let h=`<h2>Pemain baharu</h2><div class="mut">Pilih nama & ikon angkasa.</div>
+    <input class="input" id="pn" placeholder="Nama anak" maxlength="14"><div class="avarow" id="avr">`;
+  AVATARS.forEach((a,i)=>h+=`<div class="avp ${i===0?'on':''}" data-a="${a}">${a}</div>`);
+  h+=`</div><button class="btn" id="saveP">Mula misi! 🚀</button>`;
+  openSheet(h);
+  SHEET.querySelectorAll('.avp').forEach(x=>x.onclick=()=>{
+    SHEET.querySelectorAll('.avp').forEach(y=>y.classList.remove('on'));x.classList.add('on');av=x.dataset.a;});
+  $('#saveP').onclick=()=>{
+    const nm=$('#pn').value.trim()||'Pemain'; const np=newPlayer(nm,av);
+    DB.players.push(np); setCurrent(np.id); closeSheet(); renderHome();
+  };
+}
+
+/* =========================================================
+   SETTINGS (focus / reset)
+========================================================= */
+function openSettings(){
+  let h=`<h2>Tetapan</h2><div class="mut">Biar enjin pilih sendiri sifir lemah, atau fokus satu sifir.</div>
+   <div style="font-weight:800;margin-bottom:7px">Mod latihan</div><div class="row">
+   <div class="chip ${focusTable===0?'on':''}" data-f="0">🤖 Auto (disyorkan)</div></div>
+   <div style="font-weight:800;margin:6px 0 7px">Atau fokus satu sifir</div><div class="row" id="frow">`;
+  for(let a=MINF;a<=MAXF;a++) h+=`<div class="chip ${focusTable===a?'on':''}" data-f="${a}">×${a}</div>`;
+  h+=`</div>`;
+  if(!SAVE_OK) h+=`<div class="mut" style="background:var(--surf);padding:10px;border-radius:12px;color:var(--gold)">⚠️ Dalam pratonton Claude, kemajuan tak disimpan antara refresh. Bila fail ini dibuka terus / dihos di GitHub, segala rekod akan tersimpan kekal.</div>`;
+  h+=`<button class="btn ghost" id="resetP" style="margin-top:6px">↺ Set semula rekod ${P.name}</button>`;
+  openSheet(h);
+  SHEET.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ focusTable=+c.dataset.f; closeSheet(); renderHome(); });
+  $('#resetP').onclick=()=>{ if(confirm('Set semula semua rekod sifir untuk '+P.name+'?')){ P.facts={};P.stars=0;saveDB();closeSheet();renderHome(); } };
+}
+
+/* =========================================================
+   GALAXY MAP (signature)
+========================================================= */
+function openGalaxy(){
+  let h=`<h2>🪐 Peta Galaksi Sifir</h2><div class="mut">Planet bercahaya hijau = dah dikuasai. Merah = perlu lebih latihan. Tekan planet untuk fokus.</div><div class="galaxy">`;
+  for(let a=MINF;a<=MAXF;a++){
+    const m=tableMastery(a), s=Math.round(m);
+    const acc = accFor(a);
+    h+=`<div class="planet s${s}" data-a="${a}"><span class="pn">${a}</span>
+        <span class="ps">${acc}%</span>${s>=5?'<span class="crown">👑</span>':''}</div>`;
+  }
+  h+=`</div><div class="mut" style="margin-top:14px;text-align:center">Tekan planet → terus latih sifir itu.</div>`;
+  openSheet(h);
+  SHEET.querySelectorAll('.planet').forEach(p=>p.onclick=()=>{ focusTable=+p.dataset.a; closeSheet(); startGame('tap'); });
+}
+function accFor(a){ let s=0,c=0; for(let b=MINF;b<=MAXF;b++){const f=getFact(a,b); if(f.seen){s+=f.correct;c+=f.seen;}} return c?Math.round(s/c*100):0; }
+function tableSeen(a){ let s=0; for(let b=MINF;b<=MAXF;b++) s+=getFact(a,b).seen; return s; }
+function barColor(pct){ return pct>=80?'var(--mint)':pct>=50?'var(--gold)':'var(--coral)'; }
+function last7(){
+  P.history=P.history||[]; const map={}; P.history.forEach(h=>map[h.d]=h);
+  const wd=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']; const out=[];
+  for(let i=6;i>=0;i--){ const dt=new Date(); dt.setDate(dt.getDate()-i); const key=dt.toISOString().slice(0,10);
+    const h=map[key]; out.push({label:wd[dt.getDay()], ans:h?h.ans:0, cor:h?h.cor:0, acc:(h&&h.ans)?Math.round(h.cor/h.ans*100):0}); }
+  return out;
+}
+
+/* =========================================================
+   PARENT REPORT
+========================================================= */
+function weekTrend(){
+  const map={}; (P.history||[]).forEach(h=>map[h.d]=h);
+  const sum=(back,len)=>{ let a=0,c=0; for(let i=0;i<len;i++){ const dt=new Date(); dt.setDate(dt.getDate()-(back+i)); const h=map[dt.toISOString().slice(0,10)]; if(h){a+=h.ans;c+=h.cor;} } return {a,c}; };
+  const cur=sum(0,7), prev=sum(7,7);
+  if(cur.a<5||prev.a<5) return null;
+  return Math.round(cur.c/cur.a*100) - Math.round(prev.c/prev.a*100);
+}
+function rankName(m){ return ['Anak Bintang','Juruterbang','Peneroka','Kapten','Komander','Jaguh Galaksi'][Math.min(5,Math.floor(m/100*5))]; }
+function motivHeadline(m,name){
+  if(m>=85) return {h:'Jaguh Galaksi, '+name+'! 🏆', r:'Hampir setiap planet sifir ditakluki!'};
+  if(m>=65) return {h:'Hebat, '+name+'! 🌟', r:'Galaksi makin hampir dikuasai sepenuhnya!'};
+  if(m>=40) return {h:'Semakin power, '+name+'! 🚀', r:'Dah jauh perjalanan — teruskan misi!'};
+  return {h:'Misi bermula, '+name+'! 💪', r:'Setiap latihan buat kamu makin laju!'};
+}
+const QUOTES=['Setiap latihan buat otak makin laju. Teruskan, jaguh! 🌟',
+  'Silap itu tak mengapa — itu cara otak belajar. 💫',
+  'Sikit-sikit, lama-lama jadi jaguh sifir! 🚀',
+  'Hari ini lebih baik daripada semalam. Bangga! 🎉'];
+
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+function generateReportImage(R){
+  const W=1080, H=1620, M=72;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const x=cv.getContext('2d');
+  const COL={mint:'#34d399',gold:'#fbbf24',sky:'#38bdf8',violet:'#a78bfa',coral:'#fb7185',txt:'#f5f3ff',mut:'#b6abe6',card:'#2c2173',line:'#3b2f8f'};
+  const F=(w,s)=>w+' '+s+"px 'Fredoka', sans-serif";
+  const N=(w,s)=>w+' '+s+"px 'Nunito', sans-serif";
+  const colorFor=p=>p>=80?COL.mint:p>=50?COL.gold:COL.coral;
+
+  // background
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#241a6e'); g.addColorStop(1,'#120c34');
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  // stars
+  for(let i=0;i<80;i++){ x.globalAlpha=Math.random()*0.5+0.15; x.fillStyle='#fff';
+    const r=Math.random()*2.4+0.6; x.beginPath(); x.arc(Math.random()*W,Math.random()*H,r,0,7); x.fill(); }
+  x.globalAlpha=1;
+
+  // header: avatar + name
+  const ax=M+62, ay=150;
+  const ag=x.createLinearGradient(ax-60,ay-60,ax+60,ay+60); ag.addColorStop(0,COL.violet); ag.addColorStop(1,COL.sky);
+  x.fillStyle=ag; x.beginPath(); x.arc(ax,ay,62,0,7); x.fill();
+  x.font="64px 'Nunito', sans-serif"; x.textAlign='center'; x.textBaseline='middle'; x.fillText(P.ava,ax,ay+4);
+  x.textAlign='left'; x.textBaseline='alphabetic';
+  x.fillStyle=COL.gold; x.font=N('800',26); x.fillText('KAD LAPORAN  ·  MISI SIFIR', ax+90, 120);
+  x.fillStyle=COL.txt; x.font=F('600',58); x.fillText(P.name, ax+90, 188);
+
+  // motivational headline card
+  const mh=motivHeadline(R.mastery,P.name);
+  let cy=250; const cardH=176;
+  const hg=x.createLinearGradient(M,cy,W-M,cy); hg.addColorStop(0,'#3a2a9e'); hg.addColorStop(1,'#5b34c7');
+  rr(x,M,cy,W-2*M,cardH,28); x.fillStyle=hg; x.fill();
+  x.fillStyle=COL.txt; x.font=F('600',46); x.fillText(mh.h, M+34, cy+62);
+  x.fillStyle='#e2ddff'; x.font=N('700',27); x.fillText(mh.r, M+34, cy+106);
+  // trend pill
+  let trendTxt = R.trend>0 ? ('📈 Ketepatan naik '+R.trend+'% dari minggu lepas!')
+                : R.trend!=null && R.trend<0 ? '💪 Jom rebut semula momentum minggu ini!'
+                : '🪐 Pangkat: '+rankName(R.mastery);
+  x.fillStyle=COL.gold; x.font=N('800',26); x.fillText(trendTxt, M+34, cy+148);
+
+  // stats grid 2x2
+  cy=cy+cardH+28;
+  const gap=20, cw=(W-2*M-gap)/2, ch=132;
+  const stats=[['Soalan dijawab', String(R.totAns), COL.sky],
+               ['Ketepatan', R.accOverall+'%', colorFor(R.accOverall)],
+               ['Penguasaan galaksi', R.mastery+'%', COL.mint],
+               ['Hari aktif', String(R.daysActive), COL.violet]];
+  stats.forEach((s,i)=>{ const col=i%2, row=Math.floor(i/2);
+    const sx=M+col*(cw+gap), sy=cy+row*(ch+gap);
+    rr(x,sx,sy,cw,ch,22); x.fillStyle=COL.card; x.fill(); x.strokeStyle=COL.line; x.lineWidth=2; x.stroke();
+    x.textAlign='center';
+    x.fillStyle=s[2]; x.font=F('600',62); x.fillText(s[1], sx+cw/2, sy+78);
+    x.fillStyle=COL.mut; x.font=N('700',25); x.fillText(s[0], sx+cw/2, sy+112);
+    x.textAlign='left';
+  });
+
+  // weekly chart
+  cy=cy+2*ch+gap+56;
+  x.fillStyle=COL.mut; x.font=N('800',26); x.fillText('KEMAJUAN 7 HARI · SOALAN DIJAWAB', M, cy);
+  const chartTop=cy+24, chartBot=cy+250, maxA=Math.max(1,...R.days.map(d=>d.ans));
+  const bw=(W-2*M)/7;
+  R.days.forEach((d,i)=>{ const bx=M+i*bw+bw*0.18, bwid=bw*0.64;
+    const bh=Math.max(4, d.ans/maxA*(chartBot-chartTop-30));
+    const by=chartBot-bh;
+    const bg2=x.createLinearGradient(0,by,0,chartBot); bg2.addColorStop(0,COL.mint); bg2.addColorStop(1,COL.sky);
+    rr(x,bx,by,bwid,bh,9); x.fillStyle=d.ans?bg2:'#ffffff18'; x.fill();
+    x.textAlign='center';
+    if(d.ans){ x.fillStyle=COL.gold; x.font=N('800',24); x.fillText(d.ans, bx+bwid/2, by-12); }
+    x.fillStyle=COL.mut; x.font=N('700',24); x.fillText(d.label, bx+bwid/2, chartBot+34);
+    x.textAlign='left';
+  });
+
+  // mission of the week
+  cy=chartBot+92;
+  if(R.tbl.length){
+    const t=R.tbl[0]; const mch=104;
+    rr(x,M,cy,W-2*M,mch,22); x.fillStyle=COL.card; x.fill(); x.strokeStyle=colorFor(t.acc); x.lineWidth=3; x.stroke();
+    x.fillStyle=COL.txt; x.font=F('600',40); x.fillText('🎯 Misi minggu ini: sifir ×'+t.a, M+30, cy+50);
+    x.fillStyle=COL.mut; x.font=N('700',26); x.fillText('Sekarang '+t.acc+'% tepat — jom naikkan jadi hijau!', M+30, cy+86);
+    cy+=mch+26;
+  }
+
+  // motivational quote
+  const q=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  const qh=120; rr(x,M,cy,W-2*M,qh,22);
+  const qg=x.createLinearGradient(M,cy,W-M,cy); qg.addColorStop(0,'#2b2080'); qg.addColorStop(1,'#3a2a9e');
+  x.fillStyle=qg; x.fill();
+  x.fillStyle=COL.gold; x.font=F('600',32); x.textAlign='center';
+  // wrap quote if long
+  wrapText(x,q,W/2,cy+(qh/2)+10,W-2*M-60,40);
+  x.textAlign='left';
+
+  // footer
+  x.fillStyle=COL.mut; x.font=N('700',24); x.textAlign='center';
+  const dt=new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'});
+  x.fillText('Misi Sifir · Jelajah Galaksi · by Cikgu Shahril · '+dt, W/2, H-50);
+  x.textAlign='left';
+  return cv;
+}
+function wrapText(ctx,text,cx,cy,maxW,lh){
+  const words=text.split(' '); let line='', lines=[];
+  for(const w of words){ const test=line?line+' '+w:w; if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=w; } else line=test; }
+  lines.push(line);
+  const startY=cy-(lines.length-1)*lh/2;
+  lines.forEach((l,i)=>ctx.fillText(l,cx,startY+i*lh));
+}
+
+function computeReportData(){
+  P.history=P.history||[];
+  let totAns=0,totCor=0; const facts=[];
+  for(let a=MINF;a<=MAXF;a++)for(let b=MINF;b<=MAXF;b++){ const f=getFact(a,b);
+    if(f.seen){ totAns+=f.seen; totCor+=f.correct; facts.push({a,b,seen:f.seen,acc:Math.round(f.correct/f.seen*100),str:f.strength}); } }
+  const accOverall=totAns?Math.round(totCor/totAns*100):0;
+  const mastery=Math.round(overallLevel()/5*100);
+  const daysActive=P.history.filter(h=>h.ans>0).length;
+  const tbl=[]; for(let a=MINF;a<=MAXF;a++){ const sn=tableSeen(a); if(sn>0) tbl.push({a,acc:accFor(a),seen:sn}); }
+  tbl.sort((p,q)=>p.acc-q.acc);
+  const weak=facts.filter(f=>f.seen>=2).sort((p,q)=>(p.acc-q.acc)||(p.str-q.str)).slice(0,5);
+  const days=last7(); const trend=weekTrend();
+  return {totAns,totCor,accOverall,mastery,daysActive,tbl,weak,days,trend};
+}
+
+async function shareReportImage(){
+  const btn=$('#rimg'); const orig=btn?btn.innerHTML:''; if(btn){ btn.innerHTML='⏳ Menyediakan gambar…'; }
+  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const R=computeReportData();
+  const cv=generateReportImage(R);
+  cv.toBlob(async(blob)=>{
+    const fname='laporan-misi-sifir-'+P.name.replace(/\s+/g,'-').toLowerCase()+'.png';
+    try{
+      const file=new File([blob],fname,{type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:'Laporan Misi Sifir',text:'Kemajuan sifir '+P.name+' 🚀'});
+      }else{ throw new Error('no-share'); }
+    }catch(e){
+      const url=URL.createObjectURL(blob); const a=document.createElement('a');
+      a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+    }
+    if(btn) btn.innerHTML=orig;
+  },'image/png');
+}
+
+function openReport(){
+  P.history=P.history||[];
+  let totAns=0,totCor=0; const facts=[];
+  for(let a=MINF;a<=MAXF;a++)for(let b=MINF;b<=MAXF;b++){ const f=getFact(a,b);
+    if(f.seen){ totAns+=f.seen; totCor+=f.correct; facts.push({a,b,seen:f.seen,acc:Math.round(f.correct/f.seen*100),str:f.strength}); } }
+
+  if(totAns===0){
+    openSheet(`<h2>📊 Laporan ${P.name}</h2>
+      <div class="mut">Belum ada data. Biar ${P.name} main beberapa game dulu, kemudian kembali — laporan akan tunjuk sifir mana perlu perhatian dan kemajuan harian.</div>
+      <button class="btn" id="rc">Mula main 🚀</button>`);
+    $('#rc').onclick=closeSheet; return;
+  }
+
+  const accOverall=Math.round(totCor/totAns*100);
+  const mastery=Math.round(overallLevel()/5*100);
+  const daysActive=P.history.filter(h=>h.ans>0).length;
+
+  // tables sorted weakest-first (practiced only)
+  const tbl=[]; for(let a=MINF;a<=MAXF;a++){ const sn=tableSeen(a); if(sn>0) tbl.push({a,acc:accFor(a),seen:sn}); }
+  tbl.sort((x,y)=>x.acc-y.acc);
+  // weakest specific facts
+  const weak=facts.filter(f=>f.seen>=2).sort((x,y)=>(x.acc-y.acc)||(x.str-y.str)).slice(0,5);
+  // 7-day chart
+  const days=last7(); const maxAns=Math.max(1,...days.map(d=>d.ans));
+
+  let h=`<h2>📊 Laporan ${P.name}</h2><div class="mut">Pantauan prestasi & kemajuan sebenar.</div>
+    <div class="rep-stats">
+      <div class="rep-stat"><b>${totAns}</b><span>Soalan dijawab</span></div>
+      <div class="rep-stat"><b style="color:${barColor(accOverall)}">${accOverall}%</b><span>Ketepatan keseluruhan</span></div>
+      <div class="rep-stat"><b style="color:var(--mint)">${mastery}%</b><span>Penguasaan galaksi</span></div>
+      <div class="rep-stat"><b>${daysActive}</b><span>Hari aktif</span></div>
+    </div>
+    <button class="btn gold" id="rimg" style="margin-top:12px">📸 Simpan / kongsi sebagai gambar</button>`;
+
+  // weekly chart
+  h+=`<div class="repsec"><h3>Kemajuan 7 hari · soalan dijawab</h3><div class="daybars">`;
+  days.forEach(d=>{ const ht=Math.round(d.ans/maxAns*100);
+    h+=`<div class="daycol"><div class="dv">${d.ans||''}</div><div class="bar" style="height:${d.ans?ht:0}%"></div><div class="dl">${d.label}</div></div>`; });
+  h+=`</div><div class="mut" style="text-align:center;margin-top:8px">Konsisten setiap hari lebih penting daripada sekali banyak. 5 minit sehari sudah memadai.</div></div>`;
+
+  // tables by mastery
+  h+=`<div class="repsec"><h3>Sifir ikut penguasaan (lemah → kukuh)</h3>`;
+  tbl.forEach(t=>{ h+=`<div class="barrow"><div class="lab">×${t.a}</div>
+    <div class="bartrack"><div class="barfill" style="width:${t.acc}%;background:${barColor(t.acc)}"></div></div>
+    <div class="val">${t.acc}% · ${t.seen}x</div></div>`; });
+  const untouched=[]; for(let a=MINF;a<=MAXF;a++) if(tableSeen(a)===0) untouched.push('×'+a);
+  if(untouched.length) h+=`<div class="mut" style="margin-top:6px">Belum dilatih: ${untouched.join(', ')}</div>`;
+  h+=`</div>`;
+
+  // weakest facts
+  if(weak.length){
+    h+=`<div class="repsec"><h3>5 fakta paling perlu latihan</h3><div class="factlist">`;
+    weak.forEach(f=>{ h+=`<div class="factrow"><div class="fq">${f.a} × ${f.b}</div>
+      <div class="fb"><i style="width:${f.acc}%;background:${barColor(f.acc)}"></i></div>
+      <div class="fp">${f.acc}% (${Math.round(f.acc*f.seen/100)}/${f.seen})</div></div>`; });
+    h+=`</div></div>`;
+  }
+
+  // recommendation
+  const focusA = tbl.length? tbl[0].a : null;
+  if(focusA!==null){
+    h+=`<div class="repreco"><b>💡 Cadangan minggu ini</b>
+      <div style="margin:6px 0 12px;font-size:14px;color:#e2ddff">Sifir <b style="color:var(--gold)">×${focusA}</b> paling lemah (${tbl[0].acc}% tepat). Fokuskan latihan di sini dulu — enjin akan keluarkan ×${focusA} lebih kerap.</div>
+      <button class="btn gold" id="rfoc">🎯 Latih ×${focusA} sekarang</button></div>`;
+  }
+  h+=`<button class="btn ghost" id="rclose" style="margin-top:12px">Tutup</button>`;
+
+  openSheet(h);
+  $('#rclose').onclick=closeSheet;
+  const ri=$('#rimg'); if(ri) ri.onclick=shareReportImage;
+  const rf=$('#rfoc'); if(rf) rf.onclick=()=>{ focusTable=focusA; closeSheet(); startGame('tap'); };
+}
+
+/* =========================================================
+   GAME FRAMEWORK
+========================================================= */
+let G={};  // active game runtime
+function showScreen(title){ STAGE.innerHTML=''; $('#gtitle').textContent=title;
+  $('#gscore').textContent='⭐ 0'; $('#ghearts').classList.add('hide'); $('#gtime').classList.add('hide');
+  SCREEN.classList.add('on'); }
+$('#gexit').onclick=()=>{ stopGame(); renderHome(); };
+function stopGame(){ if(G.cleanup)try{G.cleanup()}catch(e){} G={}; }
+function setScore(n){ $('#gscore').textContent='⭐ '+n; }
+function setHearts(n){ const h=$('#ghearts'); h.classList.remove('hide'); h.textContent='❤️'.repeat(Math.max(0,n)); }
+function setTime(frac){ $('#gtime').classList.remove('hide'); $('#gtimei').style.width=Math.max(0,frac*100)+'%'; }
+function flash(ok,txt){ const f=el('div','feed '+(ok?'ok':'no'),txt); STAGE.appendChild(f);
+  requestAnimationFrame(()=>f.classList.add('show')); setTimeout(()=>{f.classList.remove('show');setTimeout(()=>f.remove(),200)},650); }
+
+function startGame(id){
+  stopGame();
+  const g=GAMES.find(x=>x.id===id); if(!g)return;
+  showScreen(g.name);
+  G={correct:0,total:0,score:0,t0:Date.now()};
+  g.run();
+}
+
+/* End-of-game summary + stars */
+function endGame(opts){
+  // opts: {title, emoji, score, correct, total, extra}
+  stopGame();
+  const acc = opts.total? Math.round(opts.correct/opts.total*100):0;
+  let stars = acc>=90?3 : acc>=70?2 : acc>=40?1 : 0;
+  if(opts.forceStars!=null) stars=opts.forceStars;
+  if(stars>=2){ confetti(); sWin(); }
+  // mark daily
+  if(opts.daily){ P.dailyDate=today(); P.dailyDone=true; saveDB(); }
+  P.plays=(P.plays||0)+1; saveDB();
+  STAGE.innerHTML='';
+  const w=el('div','endwrap');
+  w.innerHTML=`<div class="big">${opts.emoji||'🎉'}</div>
+    <h2>${opts.title||'Misi Selesai!'}</h2>
+    <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <div class="statline">
+      <div><b>${opts.correct||0}</b><span>Betul</span></div>
+      <div><b>${acc}%</b><span>Tepat</span></div>
+      <div><b>${opts.extra!=null?opts.extra:(opts.score||opts.correct||0)}</b><span>${opts.extraLabel||'Mata'}</span></div>
+    </div>
+    ${weakHint()}
+    <button class="btn" id="again">Main lagi 🔁</button>
+    <button class="btn alt" id="home" style="margin-top:9px">Menu utama</button>`;
+  STAGE.appendChild(w);
+  const gid=opts.id;
+  $('#again').onclick=()=>startGame(gid);
+  $('#home').onclick=()=>{renderHome();};
+}
+function weakHint(){
+  // find weakest fact with some exposure
+  let worst=null;
+  for(let a=MINF;a<=MAXF;a++)for(let b=MINF;b<=MAXF;b++){const f=getFact(a,b);
+    if(f.seen>=2){ if(!worst||f.strength<worst.s){worst={a,b,s:f.strength};} }}
+  if(worst&&worst.s<2) return `<div class="mut" style="margin:6px 0 12px">💡 Otak masih panas pada <b style="color:var(--gold)">${worst.a} × ${worst.b}</b>. Enjin akan ulang lebih kerap.</div>`;
+  return `<div class="mut" style="margin:6px 0 12px">🌟 Bagus! Teruskan jelajah galaksi.</div>`;
+}
+
+/* ---------- Shared MCQ stage builder ---------- */
+function mcqStage(onPick){
+  const q=pickFact(); G.q=q; G.qt=Date.now();
+  const opts=[q.ans,...distractors(q.a,q.b,3)].sort(()=>Math.random()-.5);
+  STAGE.innerHTML=`<div class="prompt"><div class="q">${q.a} × ${q.b}</div><div class="sub">Pilih jawapan betul</div></div>
+    <div class="opts" id="opts"></div>`;
+  const box=$('#opts');
+  opts.forEach(v=>{ const b=el('button','opt',v); b.onclick=()=>{
+    if(G.lock)return; G.lock=true; const ms=Date.now()-G.qt; const ok=v===q.ans;
+    recordAnswer(q.a,q.b,ok,ms);
+    box.querySelectorAll('.opt').forEach(o=>{ if(+o.textContent===q.ans)o.classList.add('ok'); else if(o===b&&!ok)o.classList.add('no'); else o.classList.add('dim'); });
+    ok?sOK():sNO();
+    setTimeout(()=>{ G.lock=false; onPick(ok,ms); },ok?420:780);
+  }; box.appendChild(b); });
+}
+
+/* =========================================================
+   THE 15 GAMES
+========================================================= */
+const GAMES=[
+/* ---- A1 Tekan Jawapan ---- */
+{id:'tap',group:'A',icon:'👆',name:'Tekan Jawapan',desc:'Pilih jawapan betul antara 4',
+ run(){ const TOTAL=10; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL){ return endGame({id:'tap',emoji:'👆',title:'Habis 10 soalan!',correct:G.correct,total:TOTAL}); }
+     mcqStage((ok)=>{ G.total++; if(ok)G.correct++; setScore(G.correct); flash(ok,ok?pick(PRAISE):pick(WHOOPS)); next(); }); };
+   setScore(0); next();
+ }},
+
+/* ---- A2 Betul atau Salah ---- */
+{id:'tf',group:'A',icon:'⚖️',name:'Betul atau Salah',desc:'Ayat sifir betul ke tak?',
+ run(){ const TOTAL=12; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'tf',emoji:'⚖️',title:'Selesai!',correct:G.correct,total:TOTAL});
+     const q=pickFact(); const t0=Date.now(); const showWrong=Math.random()<.5;
+     let shown=q.ans; if(showWrong){ const off=(Math.random()<.5?q.a:-q.a); shown=(q.ans+off>0)?q.ans+off:q.ans+1; }
+     const isTrue = shown===q.ans;
+     STAGE.innerHTML=`<div class="prompt"><div class="q">${q.a} × ${q.b} = ${shown}</div><div class="sub">Betul atau salah?</div></div>
+       <div class="opts"><button class="opt" id="oT" style="background:var(--mint);color:#10331f">✔ Betul</button>
+       <button class="opt" id="oF" style="background:var(--coral);color:#3a0d18">✘ Salah</button></div>`;
+     const pickAns=(saidTrue)=>{ if(G.lock)return;G.lock=true; const ms=Date.now()-t0; const good=(saidTrue===isTrue);
+       recordAnswer(q.a,q.b,good,ms);
+       G.total++; if(good)G.correct++; setScore(G.correct); good?sOK():sNO();
+       flash(good, good?pick(PRAISE):('Sebenarnya '+q.a+'×'+q.b+'='+q.ans)); setTimeout(()=>{G.lock=false;next();},720); };
+     $('#oT').onclick=()=>pickAns(true); $('#oF').onclick=()=>pickAns(false);
+   }; setScore(0); next();
+ }},
+
+/* ---- A3 Pad Mencongak ---- */
+{id:'pad',group:'A',icon:'🔢',name:'Pad Mencongak',desc:'Taip jawapan, lawan masa',
+ run(){ const TOTAL=10; G.correct=0;G.total=0; let buf='';
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'pad',emoji:'🔢',title:'Tamat!',correct:G.correct,total:TOTAL});
+     const q=pickFact(); G.q=q; G.qt=Date.now(); buf='';
+     STAGE.innerHTML=`<div class="prompt"><div class="q">${q.a} × ${q.b}</div></div>
+       <div class="ans-disp" id="ad">_</div><div class="npad" id="np"></div>`;
+     const np=$('#np'); const keys=['1','2','3','4','5','6','7','8','9','⌫','0','✓'];
+     keys.forEach(k=>{ const b=el('button','key'+(k==='⌫'?' del':k==='✓'?' act':''),k);
+       b.onclick=()=>{ if(k==='⌫'){buf=buf.slice(0,-1);} else if(k==='✓'){submit();return;} else if(buf.length<4){buf+=k;}
+         $('#ad').textContent=buf||'_'; }; np.appendChild(b); });
+     const submit=()=>{ if(!buf)return; const ms=Date.now()-G.qt; const ok=+buf===q.ans;
+       recordAnswer(q.a,q.b,ok,ms); G.total++; if(ok)G.correct++; setScore(G.correct);
+       ok?sOK():sNO(); flash(ok, ok?pick(PRAISE):(q.a+'×'+q.b+'='+q.ans)); setTimeout(next,720); };
+   }; setScore(0); next();
+ }},
+
+/* ---- A4 Padan Kad ---- */
+{id:'match',group:'A',icon:'🃏',name:'Padan Kad',desc:'Pasangkan soalan dgn jawapan',
+ run(){ const PAIRS=6; const facts=[]; const used=new Set();
+   while(facts.length<PAIRS){ const q=pickFact(); const k=factKey(q.a,q.b); if(used.has(k)||facts.some(f=>f.ans===q.ans))continue; used.add(k); facts.push(q); }
+   let cards=[]; facts.forEach((f,i)=>{ cards.push({id:i,t:f.a+'×'+f.b,k:'q'+i}); cards.push({id:i,t:''+f.ans,k:'a'+i}); });
+   cards.sort(()=>Math.random()-.5);
+   let sel=null, matched=0, moves=0;
+   STAGE.innerHTML=`<div class="prompt" style="margin-bottom:14px"><div class="sub">Tekan 2 kad yang sepadan</div></div><div class="matchgrid" id="mg"></div>`;
+   const mg=$('#mg');
+   cards.forEach((c,idx)=>{ const d=el('div','mcard',c.t); d.dataset.i=idx; mg.appendChild(d);
+     d.onclick=()=>{ if(d.classList.contains('done')||d===sel)return;
+       if(!sel){ sel=d; d.classList.add('sel'); return; }
+       moves++; const a=cards[+sel.dataset.i], b=cards[+d.dataset.i];
+       if(a.id===b.id){ sel.classList.add('done');d.classList.add('done');sel.classList.remove('sel');
+         const f=facts[a.id]; recordAnswer(f.a,f.b,true,4000); matched++; sOK(); setScore(matched);
+         sel=null; if(matched===PAIRS){ setTimeout(()=>endGame({id:'match',emoji:'🃏',title:'Semua berpadan!',correct:PAIRS,total:moves,extra:moves,extraLabel:'Cubaan'}),500); } }
+       else { sNO(); const s=sel; d.classList.add('sel'); setTimeout(()=>{s.classList.remove('sel');d.classList.remove('sel');},520); sel=null; }
+     };
+   });
+ }},
+
+/* ---- A5 Isi Yang Hilang ---- */
+{id:'missing',group:'A',icon:'❓',name:'Isi Yang Hilang',desc:'Cari nombor yang hilang',
+ run(){ const TOTAL=10; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'missing',emoji:'❓',title:'Hebat!',correct:G.correct,total:TOTAL});
+     const q=pickFact(); G.qt=Date.now(); const hideB=Math.random()<.5;
+     const prompt = hideB ? `${q.a} × ❓ = ${q.ans}` : `❓ × ${q.b} = ${q.ans}`;
+     const right = hideB ? q.b : q.a;
+     const opts=[right,...uniqNear(right,3)].sort(()=>Math.random()-.5);
+     STAGE.innerHTML=`<div class="prompt"><div class="q" style="font-size:42px">${prompt}</div><div class="sub">Apakah nombor yang hilang?</div></div><div class="opts" id="opts"></div>`;
+     const box=$('#opts');
+     opts.forEach(v=>{ const b=el('button','opt',v); b.onclick=()=>{ if(G.lock)return;G.lock=true;
+       const ok=v===right; recordAnswer(q.a,q.b,ok,Date.now()-G.qt);
+       box.querySelectorAll('.opt').forEach(o=>{ if(+o.textContent===right)o.classList.add('ok'); else if(o===b)o.classList.add('no'); else o.classList.add('dim'); });
+       ok?sOK():sNO(); G.total++; if(ok)G.correct++; setScore(G.correct);
+       setTimeout(()=>{G.lock=false;next();}, ok?420:760); }; box.appendChild(b); });
+   }; setScore(0); next();
+ }},
+
+/* ---- B6 Pecah Gelembung ---- */
+{id:'bubble',group:'B',icon:'🫧',name:'Pecah Gelembung',desc:'Tekan gelembung jawapan betul',
+ run(){ const TOTAL=10; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'bubble',emoji:'🫧',title:'Pop semua!',correct:G.correct,total:TOTAL});
+     const q=pickFact(); G.qt=Date.now();
+     const vals=[q.ans,...distractors(q.a,q.b,5)].sort(()=>Math.random()-.5);
+     STAGE.innerHTML=`<div class="prompt" style="position:absolute;top:6px;left:0;right:0"><div class="q" style="font-size:40px">${q.a} × ${q.b}</div></div>`;
+     const colors=['#34d399','#fbbf24','#38bdf8','#a78bfa','#fb7185','#f472b6'];
+     const W=STAGE.clientWidth, H=STAGE.clientHeight;
+     vals.forEach((v,i)=>{ const sz=66+Math.random()*16; const b=el('div','float',v);
+       b.style.width=b.style.height=sz+'px'; b.style.background=colors[i%6];
+       let x=10+Math.random()*(W-sz-20), y=70+Math.random()*(H-sz-160);
+       let dx=(Math.random()<.5?1:-1)*(0.5+Math.random()*0.7), dy=(Math.random()<.5?1:-1)*(0.5+Math.random()*0.7);
+       b.style.left=x+'px'; b.style.top=y+'px';
+       const anim=setInterval(()=>{ x+=dx;y+=dy; if(x<6||x>W-sz)dx=-dx; if(y<66||y>H-sz-90)dy=-dy;
+         x=Math.max(6,Math.min(W-sz,x)); y=Math.max(66,Math.min(H-sz-90,y)); b.style.left=x+'px';b.style.top=y+'px'; },30);
+       G._iv=G._iv||[]; G._iv.push(anim);
+       b.onclick=()=>{ if(G.lock)return; const ok=v===q.ans;
+         if(ok){ G.lock=true; G._iv.forEach(clearInterval);G._iv=[]; recordAnswer(q.a,q.b,true,Date.now()-G.qt);
+           b.style.transform='scale(0)';b.style.transition='transform .25s'; sOK(); G.total++;G.correct++;setScore(G.correct);
+           flash(true,pick(PRAISE)); setTimeout(()=>{G.lock=false;next();},400); }
+         else { sNO(); b.style.opacity=.25; recordAnswer(q.a,q.b,false,9000); }
+       };
+       STAGE.appendChild(b);
+     });
+     G.cleanup=()=>{ (G._iv||[]).forEach(clearInterval); };
+   }; setScore(0); next();
+ }},
+
+/* ---- B7 Sprint 60 Saat ---- */
+{id:'sprint',group:'B',icon:'⏱️',name:'Sprint 60 Saat',desc:'Berapa banyak dalam 1 minit?',
+ run(){ G.correct=0;G.total=0; let left=60;
+   setTime(1); const tk=setInterval(()=>{ left--; setTime(left/60); if(left<=0){ clearInterval(tk);
+     endGame({id:'sprint',emoji:'⏱️',title:'Masa tamat!',correct:G.correct,total:G.total,extra:G.correct,extraLabel:'Jawapan betul',forceStars: G.correct>=20?3:G.correct>=12?2:G.correct>=6?1:0}); } },1000);
+   G.cleanup=()=>clearInterval(tk);
+   const next=()=>{ if(left<=0)return; mcqStage((ok)=>{ G.total++; if(ok)G.correct++; setScore(G.correct); next(); }); };
+   setScore(0); next();
+ }},
+
+/* ---- B8 Meteor Turun ---- */
+{id:'meteor',group:'B',icon:'☄️',name:'Meteor Turun',desc:'Jawab sebelum meteor jatuh',
+ run(){ G.correct=0;G.total=0; let lives=3; setHearts(lives);
+   const spawn=()=>{ if(G.dead)return; const q=pickFact(); G.q=q; G.qt=Date.now();
+     const m=el('div'); m.style.cssText='position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-family:Fredoka;font-weight:600;text-align:center';
+     m.innerHTML=`<div style="font-size:40px">☄️</div><div style="font-size:24px;background:var(--surf);border:1px solid var(--line);padding:5px 12px;border-radius:12px">${q.a} × ${q.b}</div>`;
+     STAGE.appendChild(m); G.meteor=m;
+     const H=STAGE.clientHeight-160; let y=-10; const fall=2200 - Math.min(1200,G.correct*120);
+     const t0=performance.now();
+     const step=(t)=>{ if(G.dead)return; const p=(t-t0)/fall; y=-10+p*H; m.style.top=y+'px';
+       if(p>=1){ // missed
+         lives--; setHearts(lives); sNO(); recordAnswer(q.a,q.b,false,9000); m.remove();
+         if(lives<=0){ G.dead=true; return endGame({id:'meteor',emoji:'☄️',title:'Bumi selamat tadi!',correct:G.correct,total:G.total,extra:G.correct,extraLabel:'Dipintas'}); }
+         buildOpts(q); spawn(); return; }
+       G.raf=requestAnimationFrame(step); };
+     G.raf=requestAnimationFrame(step);
+     buildOpts(q,()=>{ // correct
+       cancelAnimationFrame(G.raf); m.style.transition='transform .2s';m.style.transform='translateX(-50%) scale(0)';
+       setTimeout(()=>m.remove(),200); G.correct++;G.total++;setScore(G.correct); sOK(); spawn();
+     },()=>{ G.total++; });
+   };
+   const optHost=el('div','opts'); optHost.id='mopts'; optHost.style.cssText='position:absolute;bottom:8px;left:8px;right:8px';
+   STAGE.appendChild(optHost);
+   function buildOpts(q,onOk,onBad){ const box=$('#mopts'); box.innerHTML='';
+     const opts=[q.ans,...distractors(q.a,q.b,3)].sort(()=>Math.random()-.5);
+     opts.forEach(v=>{ const b=el('button','opt',v); b.style.fontSize='22px';b.style.padding='16px';
+       b.onclick=()=>{ const ok=v===q.ans; recordAnswer(q.a,q.b,ok,Date.now()-G.qt);
+         if(ok){ if(onOk)onOk(); } else { sNO(); b.classList.add('no'); if(onBad)onBad(); } };
+       box.appendChild(b); }); }
+   G.cleanup=()=>{ G.dead=true; cancelAnimationFrame(G.raf); };
+   setScore(0); spawn();
+ }},
+
+/* ---- B9 Tangkap Yang Betul ---- */
+{id:'catch',group:'B',icon:'🎯',name:'Tangkap Betul',desc:'Tangkap hasil yang tepat',
+ run(){ const TOTAL=10; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'catch',emoji:'🎯',title:'Tepat!',correct:G.correct,total:TOTAL});
+     const q=pickFact(); G.qt=Date.now(); const vals=[q.ans,...distractors(q.a,q.b,4)].sort(()=>Math.random()-.5);
+     STAGE.innerHTML=`<div class="prompt"><div class="q" style="font-size:40px">${q.a} × ${q.b} = ?</div><div class="sub">Tangkap hasil yang betul</div></div>`;
+     const W=STAGE.clientWidth; const colors=['#34d399','#fbbf24','#38bdf8','#a78bfa','#fb7185'];
+     vals.forEach((v,i)=>{ const b=el('div','float',v); const sz=64; b.style.width=b.style.height=sz+'px';
+       b.style.background=colors[i%5]; b.style.left=(8+i*((W-sz-16)/(vals.length-1)))+'px'; b.style.top=(STAGE.clientHeight-110)+'px';
+       let dir=Math.random()<.5?1:-1, x=parseFloat(b.style.left); const sp=.6+Math.random()*.6;
+       const iv=setInterval(()=>{ x+=dir*sp; if(x<6||x>W-sz)dir*=-1; x=Math.max(6,Math.min(W-sz,x)); b.style.left=x+'px'; },24);
+       G._iv=G._iv||[]; G._iv.push(iv);
+       b.onclick=()=>{ if(G.lock)return; const ok=v===q.ans;
+         if(ok){ G.lock=true; G._iv.forEach(clearInterval);G._iv=[]; recordAnswer(q.a,q.b,true,Date.now()-G.qt);
+           b.style.transform='scale(1.3)';b.style.transition='transform .15s'; sOK(); G.total++;G.correct++;setScore(G.correct);
+           flash(true,pick(PRAISE)); setTimeout(()=>{G.lock=false;next();},380); }
+         else { sNO(); b.style.opacity=.25; recordAnswer(q.a,q.b,false,9000); } };
+       STAGE.appendChild(b);
+     });
+     G.cleanup=()=>{ (G._iv||[]).forEach(clearInterval); };
+   }; setScore(0); next();
+ }},
+
+/* ---- B10 Rantai Streak ---- */
+{id:'chain',group:'B',icon:'🔗',name:'Rantai Streak',desc:'Jawab berturut, jangan putus!',
+ run(){ G.correct=0;G.total=0; let streak=0, best=0;
+   const next=()=>{ mcqStage((ok)=>{ G.total++;
+     if(ok){ streak++; best=Math.max(best,streak); G.correct++; setScore(streak);
+       $('#gtitle').textContent='Rantai 🔗 '+streak; flash(true,'🔗 '+streak+' rantai!'); next(); }
+     else { sNO(); flash(false,'Rantai putus di '+streak+'!');
+       setTimeout(()=>endGame({id:'chain',emoji:'🔗',title:'Rantai putus!',correct:G.correct,total:G.total,extra:best,extraLabel:'Rantai terpanjang',forceStars:best>=15?3:best>=8?2:best>=3?1:0}),900); }
+   }); };
+   setScore(0); next();
+ }},
+
+/* ---- C11 Lawan Bos ---- */
+{id:'boss',group:'C',icon:'👾',name:'Lawan Bos',desc:'Jawab betul untuk serang bos',
+ run(){ G.correct=0;G.total=0; let bossHP=100, myHP=3; setHearts(myHP);
+   const host=el('div'); host.style.cssText='width:100%';
+   host.innerHTML=`<div class="center" style="flex:none;gap:8px">
+     <div class="bigemoji" id="boss">👾</div><div class="bossbar"><i id="bhp" style="width:100%"></i></div></div>`;
+   STAGE.appendChild(host);
+   const optBox=el('div'); optBox.id='bbox'; optBox.style.width='100%'; STAGE.appendChild(optBox);
+   const next=()=>{ const q=pickFact(); G.qt=Date.now();
+     const opts=[q.ans,...distractors(q.a,q.b,3)].sort(()=>Math.random()-.5);
+     optBox.innerHTML=`<div class="prompt" style="margin:6px 0 12px"><div class="q" style="font-size:38px">${q.a} × ${q.b}</div></div><div class="opts" id="bo"></div>`;
+     const box=$('#bo'); opts.forEach(v=>{ const b=el('button','opt',v); b.style.fontSize='22px';b.style.padding='16px';
+       b.onclick=()=>{ if(G.lock)return;G.lock=true; const ok=v===q.ans; recordAnswer(q.a,q.b,ok,Date.now()-G.qt); G.total++;
+         if(ok){ G.correct++; bossHP=Math.max(0,bossHP-12); $('#bhp').style.width=bossHP+'%'; sOK();
+           $('#boss').classList.add('shake'); setTimeout(()=>$('#boss').classList.remove('shake'),400); setScore(G.correct);
+           if(bossHP<=0){ $('#boss').textContent='💥'; sWin(); return setTimeout(()=>endGame({id:'boss',emoji:'🏆',title:'Bos ditewaskan!',correct:G.correct,total:G.total,forceStars:myHP===3?3:myHP===2?2:1}),700); } }
+         else { myHP--; setHearts(myHP); sNO(); $('#boss').textContent='😈'; setTimeout(()=>$('#boss').textContent='👾',300);
+           if(myHP<=0){ return setTimeout(()=>endGame({id:'boss',emoji:'😵',title:'Bos terlalu kuat!',correct:G.correct,total:G.total,forceStars:0}),600); } }
+         setTimeout(()=>{G.lock=false;next();},520); };
+       box.appendChild(b); });
+   };
+   setScore(0); next();
+ }},
+
+/* ---- C12 Ular Tangga ---- */
+{id:'ladder',group:'C',icon:'🪜',name:'Ular Tangga',desc:'Naik papan dengan jawab betul',
+ run(){ const N=20; let pos=0; G.correct=0;G.total=0;
+   const host=el('div'); host.style.cssText='display:flex;flex-direction:column;align-items:center;gap:12px;width:100%';
+   host.innerHTML=`<div class="board" id="bd"></div><div id="lq" style="width:100%"></div>`;
+   STAGE.appendChild(host);
+   const draw=()=>{ const bd=$('#bd'); bd.innerHTML=''; for(let i=1;i<=N;i++){ const c=el('div','cell',i===N?'🏁':i);
+     if(i-1===pos)c.classList.add('here'); if(i===N&&pos>=N)c.classList.add('fin'); bd.appendChild(c); } };
+   const next=()=>{ if(pos>=N){ sWin(); return endGame({id:'ladder',emoji:'🏁',title:'Sampai garisan penamat!',correct:G.correct,total:G.total,extra:G.total,extraLabel:'Langkah',forceStars:G.total<=22?3:G.total<=30?2:1}); }
+     const q=pickFact(); G.qt=Date.now(); const opts=[q.ans,...distractors(q.a,q.b,3)].sort(()=>Math.random()-.5);
+     $('#lq').innerHTML=`<div class="prompt" style="margin:4px 0 10px"><div class="q" style="font-size:34px">${q.a} × ${q.b}</div></div><div class="opts" id="lo"></div>`;
+     const box=$('#lo'); opts.forEach(v=>{ const b=el('button','opt',v);b.style.fontSize='22px';b.style.padding='15px';
+       b.onclick=()=>{ if(G.lock)return;G.lock=true; const ok=v===q.ans; recordAnswer(q.a,q.b,ok,Date.now()-G.qt); G.total++;
+         if(ok){ pos+=2; G.correct++; sOK(); flash(true,'Maju 2 kotak!'); } else { pos=Math.max(0,pos-1); sNO(); flash(false,'Undur 1 kotak'); }
+         draw(); setScore(G.correct); setTimeout(()=>{G.lock=false;next();},650); };
+       box.appendChild(b); });
+   };
+   draw(); setScore(0); next();
+ }},
+
+/* ---- C13 Sortir Bakul ---- */
+{id:'sort',group:'C',icon:'🧺',name:'Sortir Bakul',desc:'Letak hasil ke bakul sifir betul',
+ run(){ const TOTAL=10; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'sort',emoji:'🧺',title:'Tersusun rapi!',correct:G.correct,total:TOTAL});
+     const tA=2+Math.floor(Math.random()*(MAXF-1)); let tB; do{ tB=2+Math.floor(Math.random()*(MAXF-1)); }while(tB===tA);
+     const baskets=[tA,tB].sort(()=>Math.random()-.5);
+     const useA=Math.random()<.5; const tbl=useA?tA:tB; const other= useA?tB:tA;
+     const b2=MINF+Math.floor(Math.random()*(MAXF-MINF+1)); const product=tbl*b2;
+     recordAnswerLazy(tbl,b2);
+     STAGE.innerHTML=`<div class="prompt" style="margin-bottom:18px"><div class="sub">Hasil ini milik bakul sifir mana?</div><div style="margin-top:14px"><span class="tok">${product}</span></div></div>
+       <div class="baskets" id="bk"></div>`;
+     const bk=$('#bk'); baskets.forEach(t=>{ const d=el('div','basket',`<b>×${t}</b><span>sifir ${t}</span>`);
+       d.onclick=()=>{ if(G.lock)return;G.lock=true; const ok=(product%t===0 && t===tbl) || (product%t===0 && product/t>=MINF && product/t<=MAXF && t===tbl);
+         const correctHere = (t===tbl); recordAnswer(tbl,b2,correctHere,4000); G.total++;
+         if(correctHere){G.correct++;d.style.background='var(--mint)';d.style.color='#10331f';sOK();flash(true,pick(PRAISE));}
+         else{ d.style.background='var(--coral)'; sNO(); flash(false,product+' = '+tbl+'×'+b2); }
+         setScore(G.correct); setTimeout(()=>{G.lock=false;next();},760); };
+       bk.appendChild(d); });
+   };
+   setScore(0); next();
+ }},
+
+/* ---- C14 Garis Nombor Lompat ---- */
+{id:'frog',group:'C',icon:'🐸',name:'Garis Nombor',desc:'Katak lompat ke jawapan betul',
+ run(){ const TOTAL=8; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'frog',emoji:'🐸',title:'Lompat hebat!',correct:G.correct,total:TOTAL});
+     const q=pickFact(); G.qt=Date.now();
+     // 5 nodes including answer
+     const set=new Set([q.ans]); const nodes=[q.ans];
+     while(nodes.length<5){ const c=q.ans + (Math.floor(Math.random()*5)-2)*Math.max(q.a,2) + (Math.floor(Math.random()*3)-1); if(c>0&&!set.has(c)){set.add(c);nodes.push(c);} }
+     nodes.sort((a,b)=>a-b);
+     STAGE.innerHTML=`<div class="prompt"><div class="q" style="font-size:40px">${q.a} × ${q.b}</div><div class="sub">Lompat ke jawapan betul</div></div>
+       <div class="numline" id="nl"><div class="frog" id="fg" style="left:50%">🐸</div><div class="track"></div></div>`;
+     const nl=$('#nl'); const W=nl.clientWidth;
+     nodes.forEach((v,i)=>{ const left=(i/(nodes.length-1))*100; const n=el('div','nl-node',v); n.style.left=left+'%';
+       n.onclick=()=>{ if(G.lock)return;G.lock=true; $('#fg').style.left=left+'%'; const ok=v===q.ans;
+         recordAnswer(q.a,q.b,ok,Date.now()-G.qt); G.total++; setTimeout(()=>{ if(ok){G.correct++;sOK();flash(true,'Hop! '+pick(PRAISE));} else {sNO();flash(false,q.a+'×'+q.b+'='+q.ans);} setScore(G.correct); setTimeout(()=>{G.lock=false;next();},560); },360); };
+       nl.appendChild(n); });
+   }; setScore(0); next();
+ }},
+
+/* ---- C15 Cabaran Harian ---- */
+{id:'daily',group:'C',icon:'🎯',name:'Cabaran Harian',desc:'Set khas sifir lemah hari ini',
+ run(){ const TOTAL=12; G.correct=0;G.total=0;
+   const next=()=>{ if(G.total>=TOTAL) return endGame({id:'daily',emoji:'🏅',title:'Cabaran Harian selesai!',correct:G.correct,total:TOTAL,daily:true});
+     mcqStage((ok)=>{ G.total++; if(ok)G.correct++; setScore(G.correct); flash(ok,ok?pick(PRAISE):pick(WHOOPS)); next(); }); };
+   $('#gtitle').textContent='🎯 Cabaran Harian'; setScore(0); next();
+ }},
+];
+
+/* helpers used above */
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function uniqNear(n,k){ const s=new Set([n]),o=[]; let d=1; while(o.length<k){ [n+d,n-d].forEach(x=>{if(x>0&&x<=MAXF&&!s.has(x)){s.add(x);o.push(x);}}); d++; if(d>14)break; } while(o.length<k){const r=Math.max(2,n+Math.floor(Math.random()*5)-2);if(!s.has(r)){s.add(r);o.push(r);}} return o.slice(0,k); }
+function recordAnswerLazy(a,b){ getFact(a,b); } // ensure fact exists for stats display
+
+/* =========================================================
+   PWA — pasang ke telefon + service worker
+========================================================= */
+let deferredPrompt=null;
+let APP_INSTALLED = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true;
+function isiOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream; }
+window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; if(P) renderHome(); });
+window.addEventListener('appinstalled',()=>{ deferredPrompt=null; APP_INSTALLED=true; if(P) renderHome(); });
+function maybeRenderInstall(){
+  if(APP_INSTALLED) return;
+  if(deferredPrompt){
+    const b=el('button','btn sky'); b.style.margin='4px 0 0';
+    b.innerHTML='⬇️ Pasang app ke telefon';
+    b.onclick=async()=>{ deferredPrompt.prompt(); try{await deferredPrompt.userChoice;}catch(e){} deferredPrompt=null; renderHome(); };
+    APP.appendChild(b);
+  } else if(isiOS()){
+    const b=el('button','btn alt'); b.style.margin='4px 0 0';
+    b.innerHTML='📲 Pasang ke skrin utama (iPhone)';
+    b.onclick=iosInstallHint; APP.appendChild(b);
+  }
+}
+function iosInstallHint(){
+  openSheet(`<h2>Pasang ke iPhone</h2><div class="mut">Safari tiada butang auto, tapi langkahnya mudah:</div>
+   <div style="line-height:2;font-size:15px">1️⃣ Tekan butang <b>Kongsi</b> (kotak dengan anak panah ke atas) di bahagian bawah Safari.<br>
+   2️⃣ Skrol & pilih <b>"Add to Home Screen"</b> / <b>"Tambah ke Skrin Utama"</b>.<br>
+   3️⃣ Tekan <b>Add</b> — ikon roket Misi Sifir muncul di skrin utama!</div>
+   <button class="btn" id="okios" style="margin-top:16px">Faham 👍</button>`);
+  $('#okios').onclick=closeSheet;
+}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+
+/* =========================================================
+   INIT
+========================================================= */
+function init(){
+  loadDB();
+  if(DB.players.length===0){
+    // first run -> create default + open add sheet
+    const np=newPlayer('Pemain','🚀'); DB.players.push(np); setCurrent(np.id);
+    renderHome(); openAddPlayer();
+  } else {
+    if(!DB.current||!DB.players.find(p=>p.id===DB.current)) DB.current=DB.players[0].id;
+    P=DB.players.find(p=>p.id===DB.current);
+    renderHome();
+  }
+}
+init();
+</script>
+</body>
+</html>
